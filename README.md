@@ -19,25 +19,25 @@ Below is the list of some prefixes:
 | **Curve**                             | `C_`      |                               | `C_HealthCurve.tres`            |
 | **Environment**                       | `ENV_`    |                               | `ENV_Skybox.tres`               |
 | **Font**                              | `F_`      |                               | `F_OpenSans.ttf`                |
-| **GDScript**                          | `GD_`     |                               | `GD_CharacterMovement.gd`       |
-| **Material**                          | `M_`      |                               | `M_GlobalCharacter.tres`        |
+| **GDScript**                          | ``        |                               | `CharacterMovement.gd`       |
+| **Material**                          | ``      |                               | `GlobalCharacter.material`        |
 | **MeshLibrary**                       | `ML_`     |                               | `ML_ModularPieces.meshlib`      |
-| **Particle "ˢʸˢᵗᵉᵐ"**                 | `PS_`     |                               | `PS_Birds.tscn`                 |
+| **Particle System**                   | `PS_`     |                               | `PS_Birds.tscn`                 |
 | **Plugin**                            | `PL_`     |                               | `PL_CustomInspector.gd`         |
 | **Resource**                          | `R_`      |                               | `R_LivingEntity.tres`           |
 | **Shader Code**                       | `SH_`     |                               | `SH_CellShading.gdshader`       |
 | **Shader Visual**                     | `VS_`     |                               | `VS_TerrainTriplanar.tres`      |
 | **Scene**                             | `SC_`     |                               | `SC_MainMenu.tscn`              |
-| **Skeletal Mesh**                     | `SK_`     |                               | `SK_ShadowTheHedgehog.fbx`      |
-| **Static Mesh**                       | `SM_`     |                               | `SM_Tree1.fbx`                  |
+| **Skeletal Mesh**                     | `SK_`     |                               | `SK_ShadowTheHedgehog.glb`      |
+| **Static Mesh**                       | `SM_`     |                               | `SM_Tree1.glb`                  |
 | **Sprite**                            | `SPR_`    |                               | `SPR_Character.png`             |
-| **2D artists help me**                            | `I really`    |                               | `never used 2D in godot`             |
+| **2D artists help me**                | `I really`    |                               | `never used 2D in godot`             |
 | **Texture**                           | `T_`      | `_D`, `_R`, `_N`, `_M`, `_AO`, `_ORM`     | `T_ShadowTheHedgehog_D.png`     |
-| **Theme**                             | `TH_`     |                               | `TH_MainMenu.tres`              |
+| **Theme**                             | ``     |                               | `MainMenu.theme`              |
 | **Tile Map**                          | `TM_`     |                               | `TM_Level1.tscn`                |
 | **Tile Set**                          | `TS_`     |                               | `TS_Forest.tres`                |
 
-If ur asking why there's behaviour tree, open now the assetlib and download **LimboAI!!**
+If ur asking why there's behaviour tree, search assetlib for **LimboAI**.
 ## Example Project Content Structure
 
 ```
@@ -51,10 +51,10 @@ If ur asking why there's behaviour tree, open now the assetlib and download **Li
 |   |	   '-- T_ShadowTheHedgehog_D.png
 |   '-- Environment
 |	|-- Foliage
-|	|   |-- SM_Flower1.fbx
+|	|   |-- SM_Flower1.glb
 |	|   '-- T_Flower1_D.png
 |	'-- GerudoValley
-|	    '-- SM_Store.fbx
+|	    '-- SM_Store.glb
 |-- Core
 |   |-- AI
 |   |	|-- Actions
@@ -69,12 +69,12 @@ If ur asking why there's behaviour tree, open now the assetlib and download **Li
 |   |	|   '-- SC_Player.tscn
 |   |	'-- Enemies
 |   |-- GameplayMechanics
-|   |	|-- GD_CharacterMovement.gd
-|   |	|-- GD_CombatSystem.gd
-|   |	'-- GD_CameraSystem.gd
+|   |	|-- PlayerController.gd
+|   |	|-- CombatSystem.gd
+|   |	'-- CameraSystem.gd
 |   |-- Engine
-|   |	|-- GD_DialogSystem.gd
-|   |	'-- GD_GameInstance.gd
+|   |	|-- DialogSystem.gd
+|   |	'-- GameInstance.gd
 |   |-- Interactables
 |   |-- Pickups
 |   |-- Plugins
@@ -83,14 +83,14 @@ If ur asking why there's behaviour tree, open now the assetlib and download **Li
 |   |	|-- R_Equipment.tres
 |   |	'-- R_SaveFile_tres
 |   '-- Weapons
-|	'-- GD_RangedWeapon.gd
+|   	'-- RangedWeapon.gd
 |-- Docs
 |   |-- README.md
 |   '-- DesignDocumentation.md
 |-- Maps
 |   '-- SC_MainMenu.tscn
 |-- MaterialLibrary
-|   |-- M_GlobalCharacter.tres
+|   |-- GlobalCharacter.material
 |   |-- SH_CellShading.gdshader
 |   '-- VS_TerrainTriplanar.tres
 |-- Placeables
@@ -111,19 +111,19 @@ If ur asking why there's behaviour tree, open now the assetlib and download **Li
 |   |	|-- SC_LifeBar.tscn
 |   |	'-- T_LifeBar.png
 |   '-- Themes
-|   	|-- TH_Inventory.tres
-|   	'-- TH_MainMenu.tres
+|   	|-- Inventory.theme
+|   	'-- MainMenu.theme
 '-- VFXLibrary
     |-- CommonTextures
     |	'-- T_Star.png
     '-- ParticleSystems
     	|-- PS_Birds.tscn
-	|-- PS_FireTrail.tscn
-	|-- LevelUp
-	|   |-- T_LevelUp.png
-	|   '-- PS_LevelUp.tscn
-	'-- ShadowTheHedgehog
-	    '-- PS_HecklerKochMP5A3.tscn
+	    |-- PS_FireTrail.tscn
+	    '-- LevelUp
+	    |  |-- T_LevelUp.png
+	    |  '-- PS_LevelUp.tscn
+	    '-- ShadowTheHedgehog
+	        '-- PS_HecklerKochMP5A3.tscn
 ```
 
-I hope this gives you a general idea of ​​how to separate workspaces, after all, those who are going to work with UI sometimes don't need to open the programmer's folder and vice versa.
+I hope this gives you a general idea of how to separate your project, I'm open for sugestions, thank you for the reading.
